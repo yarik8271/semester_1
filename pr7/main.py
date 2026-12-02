@@ -1,21 +1,29 @@
 import os
+from pathlib import Path
+
+import telebot
 from dotenv import load_dotenv
-from telegram import Update
-from telegram.ext import Application, MessageHandler, filters, ContextTypes
 
-load_dotenv()
-TOKEN = os.getenv("BOT_TOKEN")
+load_dotenv(Path(__file__).with_name(".env"))
+TOKEN = os.getenv("TOKEN")
+bot = telebot.TeleBot(TOKEN)
 
 
-async def echo(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    await update.message.reply_text(update.message.text)
+
+@bot.message_handler(commands=["start"])
+def start(message):
+    bot.send_message(message.chat.id, "Привіт! Напиши мені повідомлення а я його продублюю.")
+
+
+@bot.message_handler(content_types=["text"])
+def echo(message):
+    bot.send_message(message.chat.id, message.text)
 
 
 def main():
-    app = Application.builder().token(TOKEN).build()
-    app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, echo))
-    app.run_polling()
+    print("Бот запущений...")
+    bot.infinity_polling()
 
 
-if name == "main":
+if __name__ == "__main__":
     main()
