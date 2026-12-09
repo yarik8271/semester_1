@@ -1,6 +1,5 @@
 from decorators import introspection
 
-
 @introspection
 def add(a, b):
     return a + b

@@ -1,6 +1,6 @@
 import random
 from database import INGREDIENTS_POOL, POTIONS_POOL
-from inventory_ops import add_to_inventory, remove_from_inventory
+from show_inventory_ops import add_to_show_inventory, remove_from_show_inventory
 
 
 def give_daily_ingredients(ingredients_inv, max_slots=25, max_stack=25):

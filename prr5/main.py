@@ -25,7 +25,7 @@ def play_game():
         max_days = 10
         day = 1
 
-        print("=== АЛХІМІК (ВЕРСІЯ БЕЗ КЛАСІВ) ===")
+        print("=== АЛХІМІК ===")
         print(f"Мета: зібрати {target_gold} золота за {max_days} днів.")
 
         while day <= max_days:
